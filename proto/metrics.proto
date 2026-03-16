@@ -14,6 +14,7 @@ message MetricsWrapper {
         Phc2SysMetrics phc2sys = 11;
         SystemMetrics system = 12;
         NodeInfo node_info = 13;
+        PPSMetrics pps = 14;
     }
 }
 
@@ -23,6 +24,7 @@ enum MessageType {
     MESSAGE_TYPE_PHC2SYS = 2;
     MESSAGE_TYPE_SYSTEM = 3;
     MESSAGE_TYPE_NODE_INFO = 4;
+    MESSAGE_TYPE_PPS = 5;
 }
 
 enum NodeType {
@@ -35,6 +37,10 @@ message NodeInfo {
     string net_interface = 2;
     string ip_address = 3;
     NodeType node_type = 4;
+}
+
+message PPSMetrics {
+    int64 offset_ns = 1;
 }
 
 message Ptp4lMetrics {
