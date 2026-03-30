@@ -15,6 +15,7 @@ message MetricsWrapper {
         SystemMetrics system = 12;
         NodeInfo node_info = 13;
         PPSMetrics pps = 14;
+        Ptp4lPortEvent ptp4l_port_event = 15;
     }
 }
 
@@ -25,6 +26,7 @@ enum MessageType {
     MESSAGE_TYPE_SYSTEM = 3;
     MESSAGE_TYPE_NODE_INFO = 4;
     MESSAGE_TYPE_PPS = 5;
+    MESSAGE_TYPE_PTP4L_PORT_EVENT = 6;
 }
 
 enum NodeType {
@@ -34,9 +36,17 @@ enum NodeType {
 }
 
 message NodeInfo {
-    string net_interface = 2;
-    string ip_address = 3;
-    NodeType node_type = 4;
+    string net_interface = 1;
+    string ip_address = 2;
+    NodeType node_type = 3;
+}
+
+message Ptp4lPortEvent {
+    int32 port = 1;
+    string interface = 2;
+    string from_state = 3;
+    string to_state = 4;
+    string event_trigger = 5;
 }
 
 message PPSMetrics {
@@ -48,14 +58,14 @@ message Ptp4lMetrics {
     int64 frequency = 2;
     int64 path_delay = 3;
     int32 state = 4;
-};
+}
 
 message Phc2SysMetrics {
     int64 offset_ns = 1;
     int64 frequency = 2;
     int64 path_delay = 3;
     int32 state = 4;
-};
+}
 
 message NetworkMetrics {
     uint64 rx_packets = 1;
@@ -65,14 +75,14 @@ message NetworkMetrics {
     uint64 rx_errors = 5;
     uint64 tx_errors = 6;
     uint64 collisions = 7;
-};
+}
 
 message CpuMetrics {
     double usage_percent = 1;
     uint64 context_switches = 2;
     uint64 interrupts = 3;
     uint64 softirqs = 4;
-};
+}
 
 message MemoryMetrics {
     uint64 mem_available_kb = 1;
@@ -80,7 +90,7 @@ message MemoryMetrics {
     uint64 swap_total_kb = 3;
     uint64 swap_free_kb = 4;
     uint64 buffers_kb = 5;
-};
+}
 
 message TemperatureMetrics {
     message TemperatureMetric {
@@ -89,11 +99,11 @@ message TemperatureMetrics {
         int32 temperature = 3;
     };
     repeated TemperatureMetric zones_readings = 1;
-};
+}
 
 message SystemMetrics {
-    TemperatureMetrics temperatureStats = 2;
-    NetworkMetrics networkStats = 3;
-    CpuMetrics cpuStats = 4;
-    MemoryMetrics memoryStats = 5;
-};
+    TemperatureMetrics temperature_stats = 1;
+    NetworkMetrics network_stats = 2;
+    CpuMetrics cpu_stats = 3;
+    MemoryMetrics memory_stats = 4;
+}
