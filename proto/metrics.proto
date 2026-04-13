@@ -13,7 +13,6 @@ message MetricsWrapper {
         Ptp4lMetrics ptp4l = 10;
         Phc2SysMetrics phc2sys = 11;
         SystemMetrics system = 12;
-        NodeInfo node_info = 13;
         PPSMetrics pps = 14;
         Ptp4lPortEvent ptp4l_port_event = 15;
     }
@@ -28,18 +27,6 @@ enum MessageType {
     MESSAGE_TYPE_PPS = 5;
     MESSAGE_TYPE_PTP4L_PORT_EVENT = 6;
 }
-
-enum NodeType {
-    NODE_TYPE_UNSPECIFIED = 0;
-    NODE_TYPE_MASTER = 1;
-    NODE_TYPE_SLAVE = 2;
-}
-
-message NodeInfo {
-    string net_interface = 1;
-    string ip_address = 2;
-}
-
 message Ptp4lPortEvent {
     int32 port = 1;
     string interface = 2;
