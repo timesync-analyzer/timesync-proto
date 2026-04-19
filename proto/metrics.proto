@@ -27,12 +27,14 @@ enum MessageType {
     MESSAGE_TYPE_PPS = 5;
     MESSAGE_TYPE_PTP4L_PORT_EVENT = 6;
 }
+
 message Ptp4lPortEvent {
     int32 port = 1;
     string interface = 2;
     string from_state = 3;
     string to_state = 4;
     string event_trigger = 5;
+    string adapter_name = 6;
 }
 
 message PPSMetrics {
