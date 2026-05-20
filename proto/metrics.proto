@@ -15,6 +15,7 @@ message MetricsWrapper {
         SystemMetrics system = 12;
         PPSMetrics pps = 14;
         Ptp4lPortEvent ptp4l_port_event = 15;
+        PtpTopologySnapshot ptp_topology = 16;
     }
 }
 
@@ -26,6 +27,24 @@ enum MessageType {
     MESSAGE_TYPE_NODE_INFO = 4;
     MESSAGE_TYPE_PPS = 5;
     MESSAGE_TYPE_PTP4L_PORT_EVENT = 6;
+    MESSAGE_TYPE_PTP_TOPOLOGY = 7;
+}
+
+message PtpTopologyPort {
+    int32 port = 1;
+    string port_identity = 2;
+    string state = 3;
+}
+
+message PtpTopologySnapshot {
+    string local_clock_identity = 1;
+    string parent_clock_identity = 2;
+    int32 parent_port = 3;
+    string grandmaster_identity = 4;
+    int32 steps_removed = 5;
+    int64 mean_path_delay_ns = 6;
+    int32 child_port = 7;
+    repeated PtpTopologyPort ports = 8;
 }
 
 message Ptp4lPortEvent {
